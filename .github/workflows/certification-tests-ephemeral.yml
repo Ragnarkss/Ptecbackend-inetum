@@ -1,0 +1,22 @@
+name: Functional Test - Certification - Ephemeral
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: Ingrese nombre de tags
+        type: string
+        default: "@smoke"
+jobs:
+  run-tests:
+    uses: "pacifico-seguros-org/tpl-job-cicd/.github/workflows/tpl-job-maven-karate-ephemeral.yml@latest"
+    with:
+      tag: ${{ inputs.tags }}
+      environment: certificacion
+      workspace: ./
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID_SP_CRT }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET_SP_CRT }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_USER: ${{ vars.JIRA_USER }}
